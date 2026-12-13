@@ -32,6 +32,18 @@
   {
    "fact": "home-page tag checks",
    "source": "home page HTML of the three sites"
+  },
+  {
+   "fact": "Sukot Nachalim site, order line, tags",
+   "source": "https://www.sukah.co.il/"
+  },
+  {
+   "fact": "Explore toys in the group (2019 press)",
+   "source": "https://www.tel-avivi.net/2019/09/toys.html"
+  },
+  {
+   "fact": "Modan/Explore bags (2011 directory)",
+   "source": "https://israeltrade.org.au/2011/05/29/chagim-nechalim/"
   }
  ]
 }
