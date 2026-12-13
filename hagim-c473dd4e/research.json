@@ -1,0 +1,37 @@
+{
+ "checked": "2026-12-13",
+ "facts": [
+  {
+   "fact": "19 brand pages; brand names; product count per brand page",
+   "source": "https://cngservice.co.il/"
+  },
+  {
+   "fact": "99 stores in 56 towns",
+   "source": "https://cngservice.co.il/רשימת-חנויות/"
+  },
+  {
+   "fact": "262 product URLs",
+   "source": "https://cngservice.co.il/wp-sitemap-posts-product-1.xml"
+  },
+  {
+   "fact": "import and marketing; lab tests and repairs; warranty; ISO-9001 (their claim); 073-3156660",
+   "source": "https://cngservice.co.il/"
+  },
+  {
+   "fact": "service hours",
+   "source": "https://www.charbroil.co.il/"
+  },
+  {
+   "fact": "INTEX site, same service number",
+   "source": "https://www.intex.co.il/"
+  },
+  {
+   "fact": "spa troubleshooting answers",
+   "source": "https://cngservice.co.il/wp-sitemap-posts-tech-questions-1.xml"
+  },
+  {
+   "fact": "home-page tag checks",
+   "source": "home page HTML of the three sites"
+  }
+ ]
+}
