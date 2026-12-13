@@ -25,11 +25,18 @@ ul{margin:6px 0;padding-inline-start:18px}li{margin:3px 0}
 .row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}.row .btn{flex:0 0 auto;font-size:14px;padding:4px 14px}.row .btn.done{background:#e6f2ea;color:var(--g)}
 .yes{color:#17703c;font-weight:600}.no{color:var(--red);font-weight:600}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14.5px}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:start}@media (max-width:420px){table{font-size:13px}td,th{padding:7px 2px}}
+.bar{height:10px;border-radius:99px;background:#e8ede9;overflow:hidden}.bar i{display:block;height:100%;background:var(--g)}.bar i.r{background:var(--red)}.bar i.o{background:var(--a)}
+.br{display:grid;grid-template-columns:110px 1fr 74px;gap:8px;align-items:center;margin:7px 0;font-size:14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}.chips button{min-height:40px;border-radius:99px;border:1px solid var(--line);background:#fff;font:600 14px Heebo,sans-serif;padding:4px 14px;cursor:pointer}.chips button.on{background:var(--g);color:#fff}
+.cal{display:grid;grid-template-columns:96px repeat(12,1fr);gap:3px;font-size:12px;align-items:center;text-align:center}.cal span{height:18px;border-radius:4px;background:#e8ede9}.cal span.p{background:var(--a)}.cal span.q{background:#f6c9a3}.cal b{font-weight:600;text-align:start}
+.pill{display:inline-block;border-radius:99px;padding:1px 9px;font-size:12.5px;font-weight:600;background:#e6f2ea;color:#17703c}.pill.r{background:#fbe9e7;color:var(--red)}.pill.o{background:#fff3e6;color:#8a3d0b}
+.scroll+.card,.two+.card,.two+.two{margin-top:12px}
+@media (min-width:1000px){.shell{display:flex;gap:14px;max-width:1240px;margin:0 auto;align-items:flex-start}nav{flex:0 0 190px;top:12px;margin-top:16px;border:1px solid var(--line);border-radius:16px}nav .w{flex-direction:column}nav button{text-align:start}main{flex:1;margin:0;min-width:0}}
 footer{max-width:1080px;margin:0 auto;padding:0 14px 30px;font-size:13px;color:var(--mut)}
 </style></head><body>
 <header><div class="w"><div class="top"><b>Plan B</b><span class="tag">הדגמה שנבנתה במיוחד עבורכם</span></div>
-<h1>קבוצת חגים נחלים, מערכת אחת לכל הקבוצה</h1><p>ערן, זה מה שלמדנו עליכם, ואיך זה נראה כשהכול עובד יחד.</p></div></header>
-<nav><div class="w" role="tablist"></div></nav>
+<h1>קבוצת חגים נחלים, מערכת אחת לכל הקבוצה</h1><p>ערן, מערכת הפעלה ליבואן: מכירות, גבייה, מלאי, שירות, שיווק ועובדים.</p></div></header>
+<div class="shell"><nav><div class="w" role="tablist"></div></nav>
 <main>
 <section data-n="למדנו אתכם">
 <h2>מה למדנו עליכם</h2><p class="sub">הכול מתוך האתרים הציבוריים שלכם, 13.12.2026.</p>
@@ -38,6 +45,30 @@ footer{max-width:1080px;margin:0 auto;padding:0 14px 30px;font-size:13px;color:v
 <div class="card"><h3>איפה הלקוח פוגש אתכם</h3><ul><li><b>cngservice.co.il</b>: שאלות טכניות, רשימת חנויות, הוספת אחריות, קריאת שירות</li><li><b>intex.co.il</b>: בריכות, משאבות, ספא, סירות ומתנפחים, משווקים מורשים</li><li><b>charbroil.co.il</b>: גרילים ומעשנות, שירות ותמיכה</li><li><b>sukah.co.il</b>: סוכות נחלים, קו הזמנות <span style="white-space:nowrap">1-800-706-706</span></li><li>ובחנויות</li></ul></div></div>
 <div class="card" style="margin-top:12px"><h3>המותגים</h3><div class="brands" id="brands"></div><p class="src">המספר הוא כמות המוצרים שמצאנו בעמוד המותג באתר השירות. סוכות נחלים מוזכרות גם הן באתר.</p></div>
 <p class="src">מקורות: <a href="https://cngservice.co.il/" rel="noreferrer">cngservice.co.il</a> · <a href="https://cngservice.co.il/רשימת-חנויות/" rel="noreferrer">רשימת חנויות</a> · <a href="https://www.intex.co.il/" rel="noreferrer">intex.co.il</a> · <a href="https://www.charbroil.co.il/" rel="noreferrer">charbroil.co.il</a> · <a href="https://www.sukah.co.il/" rel="noreferrer">sukah.co.il</a> · <a href="https://www.tel-avivi.net/2019/09/toys.html" rel="noreferrer">Explore, 2019</a> · <a href="https://israeltrade.org.au/2011/05/29/chagim-nechalim/" rel="noreferrer">תיקים, 2011</a></p>
+</section>
+<section data-n="תמונת בעלים">
+<h2>הבוקר שלך, במסך אחד</h2><p class="sub">מכירות, כסף, מלאי, שירות ואנשים. <span class="demo">נתוני הדגמה</span></p>
+<div class="grid" id="okpi"></div>
+<div class="card"><h3>מה נופל בין הכיסאות היום</h3><div id="todo"></div></div>
+<div class="two"><div class="card"><h3>הזמנות לפי מותג</h3><div id="obrand"></div></div><div class="card"><h3>החוב לפי גיל (אלפי ₪)</h3><div id="oage"></div></div></div>
+</section>
+<section data-n="מכירות">
+<h2>מכירות לרשתות ולחנויות</h2><p class="sub">כל הזמנה, לפי רשת, מותג ועונה. הנציג רואה בטלפון את המסלול והיעד שלו. <span class="demo">נתוני הדגמה</span></p>
+<div class="grid" id="skpi"></div>
+<div class="card"><h3>הזמנות</h3><div class="chips" id="sf"></div><div class="scroll"><table><thead><tr><th>לקוח</th><th>מותג</th><th>יחידות</th><th>מצב</th></tr></thead><tbody id="orders"></tbody></table></div></div>
+<div class="two"><div class="card"><h3>נציגים מול היעד החודשי</h3><div id="reps"></div></div><div class="card"><h3>המסלול של נציג 2 היום</h3><div id="route"></div></div></div>
+<div class="card" style="margin-top:12px"><h3>תחזית לפי עונה: כמה הוזמן מתוך מה שצפוי</h3><div id="fc"></div></div>
+</section>
+<section data-n="גבייה">
+<h2>גבייה</h2><p class="sub">מי חייב, כמה זמן, למי מתקשרים היום ומה הבטיח. <span class="demo">נתוני הדגמה</span></p>
+<div class="grid" id="ckpi"></div>
+<div class="card scroll"><h3>גיול חובות לפי לקוח (אלפי ₪)</h3><table><thead><tr><th>לקוח</th><th>שוטף</th><th>30</th><th>60</th><th>90+</th></tr></thead><tbody id="aging"></tbody></table></div>
+<div class="two"><div class="card"><h3>למי מתקשרים היום</h3><div id="calls"></div></div><div class="card"><h3>הבטחות תשלום</h3><div id="promise"></div></div></div>
+</section>
+<section data-n="מלאי ויבוא">
+<h2>מלאי ויבוא</h2><p class="sub">מה בדרך, מה במחסן, ומה עלול להיתקע אחרי העונה. <span class="demo">נתוני הדגמה</span></p>
+<div class="card scroll"><h3>מכולות בדרך</h3><table><thead><tr><th>מכולה</th><th>מה בה</th><th>הגעה צפויה</th><th>מצב</th></tr></thead><tbody id="cont"></tbody></table></div>
+<div class="two"><div class="card"><h3>כיסוי מלאי מול הביקוש לעונה</h3><div id="cover"></div></div><div class="card"><h3>סיכון למלאי מת</h3><div id="dead"></div></div></div>
 </section>
 <section data-n="סוכן שירות">
 <h2>סוכן שירות בוואטסאפ, 24 שעות</h2><p class="sub">עונה מתוך התשובות הטכניות שכבר כתובות אצלכם, פותח אחריות וקריאה, ומעדכן את הלקוח. <span class="demo">שיחה מודגמת</span></p>
@@ -49,7 +80,9 @@ footer{max-width:1080px;margin:0 auto;padding:0 14px 30px;font-size:13px;color:v
 <div class="two"><div class="card"><h3>רישומי אחריות שנכנסו היום</h3><div id="war"></div></div><div class="card"><h3>קריאות מהחנויות</h3><div id="shops"></div></div></div>
 </section>
 <section data-n="שיווק ואתרים">
-<h2>שיווק, קידום אורגני וניהול האתרים</h2><p class="sub">מה מצאנו היום בקוד של עמוד הבית בכל אתר.</p>
+<h2>שיווק, קידום אורגני וניהול האתרים</h2><p class="sub">לוח עונות, ביצועים לפי מותג, ומה מצאנו היום בקוד של עמוד הבית בכל אתר.</p>
+<div class="card scroll"><h3>לוח עונות לשנה</h3><div class="cal" id="cal"></div><p class="src">כתום כהה: שיא מכירה. כתום בהיר: להתחיל לפרסם ולהזמין.</p></div>
+<div class="card scroll"><h3>כל ערוץ, כל מותג, במקום אחד <span class="demo">נתוני הדגמה</span></h3><table><thead><tr><th>מותג</th><th>מודעות</th><th>אורגני</th><th>רשתות</th><th>פניות החודש</th></tr></thead><tbody id="mk"></tbody></table></div>
 <div class="card scroll"><table><thead><tr><th>אתר</th><th>Google Tag Manager</th><th>Meta Pixel</th><th>תיאור לגוגל</th><th>מפת אתר</th></tr></thead><tbody id="sites"></tbody></table><p><b>פיקסל אחד משותף ל-INTEX ולסוכות נחלים, ובאתר השירות אין מדידה.</b> כלומר אין תמונה אחת של הלקוח לאורך הקבוצה.</p><p class="src">בדיקה אוטומטית של עמוד הבית ושל כתובות מפת האתר הרגילות, 13.12.2026. ייתכן שחלק מהכלים נטענים בדרך אחרת, ונאמת את זה יחד.</p></div>
 <div class="two">
 <div class="card"><h3>קידום אורגני</h3><ul><li>עמוד לכל שאלה טכנית, בשפה שבה הלקוח מחפש (למשל "הספא לא מתחמם")</li><li>תיאור ונתונים מובנים לכל מוצר ומותג</li><li>עמוד חנויות עם חיפוש לפי עיר</li></ul></div>
@@ -57,12 +90,12 @@ footer{max-width:1080px;margin:0 auto;padding:0 14px 30px;font-size:13px;color:v
 <div class="card"><h3>תוכן ורשתות</h3><ul><li>סרטוני הרכבה ותחזוקה קצרים מהמעבדה שלכם</li><li>תשובה אחת מצולמת לכל תקלה נפוצה</li></ul></div>
 <div class="card"><h3>ניהול האתרים</h3><ul><li>עדכוני מוצרים, חנויות ותוכן ממקום אחד</li><li>בדיקה יומית שהטפסים, הקישורים והטלפונים עובדים</li></ul></div></div>
 </section>
-<section data-n="תמונת בעלים">
-<h2>הבוקר שלך, במסך אחד</h2><p class="sub">מה פתוח ומה נופל בין הכיסאות. <span class="demo">נתוני הדגמה</span></p>
-<div class="grid"><div class="kpi"><b>9</b><span>תיקונים פתוחים</span></div><div class="kpi"><b style="color:var(--red)">4</b><span>תקועים מעל 7 ימים</span></div><div class="kpi"><b>12</b><span>פניות בלילה, ענה הסוכן</span></div><div class="kpi"><b>3</b><span>מחכות לאדם</span></div></div>
-<div class="card" id="todo"></div>
+<section data-n="עובדים">
+<h2>עובדים ותפוקות</h2><p class="sub">מי עושה מה, מה באיחור, ומה התפוקה של כל אחד. ככה רואים עומס לפני שהוא נופל. <span class="demo">נתוני הדגמה</span></p>
+<div class="card scroll"><table><thead><tr><th>תפקיד</th><th>בוצעו השבוע</th><th>באיחור</th><th>תפוקה</th></tr></thead><tbody id="emp"></tbody></table></div>
+<div class="two"><div class="card"><h3>משימות באיחור</h3><div id="late"></div></div><div class="card"><h3>עומס צפוי לפי חודש (פיק)</h3><div id="peak"></div><p class="src">בריכות וספא בקיץ, גרילים באביב, סוכות לקראת ספטמבר ואוקטובר.</p></div></div>
 </section>
-</main>
+</main></div>
 <footer>הדגמה של Plan B. הנתונים בפרק "למדנו אתכם" מהאתרים הציבוריים. כל שאר השורות, השמות והמספרים הם נתוני הדגמה.</footer>
 <script>
 const $=s=>document.querySelector(s),E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
@@ -84,6 +117,38 @@ step();
 function rows(id,list){list.forEach(([a,b,btn])=>{const r=E('div','row'),d=E('div');d.append(E('b','',a),E('br'),E('span','src',b));r.append(d);if(btn){const x=E('button','btn',btn);x.onclick=()=>{x.textContent='סומן ✓';x.classList.add('done')};r.append(x)}$(id).append(r)})}
 rows('#war',[['ספא INTEX','דרך הוואטסאפ, חשבונית מצורפת'],['גריל Char-Broil','דרך האתר, חשבונית מצורפת'],['מעשנה Kamado Joe','חסרה חשבונית, הסוכן ביקש']]);
 rows('#shops',[['חנות לדוגמה א׳: חלק חסר בקרטון','לפני שעה','טפלו'],['חנות לדוגמה ב׳: לקוח עם מוצר פגום','אתמול','טפלו'],['חנות לדוגמה ג׳: מבקשים חומר הדרכה','לפני יומיים','שלחו']]);
-rows('#todo',[['4 תיקונים תקועים מעל 7 ימים','2 מהם מחכים לחלק','להזמין חלקים'],['לקוח מחכה לתשובה 2 ימים','ביקש לדבר עם אדם על החזר','לחזור אליו'],['אחריות בלי חשבונית','הסוכן ביקש פעמיים','לבדוק'],['חנות דיווחה על חלק חסר','פעם שלישית באותו דגם','לבדוק מול היצרן']]);
+
+const T=(id,list)=>{$(id).textContent='';list.forEach(r=>{const tr=E('tr');r.forEach(v=>{const td=E('td');if(Array.isArray(v))td.append(E('span','pill '+v[1],v[0]));else td.textContent=v;tr.append(td)});$(id).append(tr)})};
+const K=(id,list)=>list.forEach(([n,t,red])=>{const d=E('div','kpi'),b=E('b','',n);if(red)b.style.color='var(--red)';d.append(b,E('span','',t));$(id).append(d)});
+const B=(id,list)=>list.forEach(([a,pc,t,c])=>{const r=E('div','br'),bar=E('div','bar'),i=E('i',c||'');i.style.width=Math.min(pc,100)+'%';bar.append(i);r.append(E('span','',a),bar,E('span','src',t));$(id).append(r)});
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const orders=[['רשת לדוגמה א׳','INTEX',420,['אושרה','']],['רשת לדוגמה ב׳','Char-Broil',60,['ממתינה: חוב ישן','r']],['רשת לדוגמה ג׳','סוכות',180,['בליקוט','o']],['חנות לדוגמה א׳','Kamado Joe',8,['אושרה','']],['רשת לדוגמה א׳','CASIO',300,['נשלחה','']],['חנות לדוגמה ב׳','INTEX',35,['בליקוט','o']],['רשת לדוגמה ג׳','Masterbuilt',24,['אושרה','']]];
+function filt(b){const l=orders.filter(o=>b==='הכול'||o[1]===b);T('#orders',l);[...$('#sf').children].forEach(x=>x.classList.toggle('on',x.textContent===b))}
+['הכול',...new Set(orders.map(o=>o[1]))].forEach(b=>{const x=E('button','',b);x.onclick=()=>filt(b);$('#sf').append(x)});filt('הכול');
+K('#skpi',[[orders.length,'הזמנות החודש'],[sum(orders.map(o=>o[2])).toLocaleString('he-IL'),'יחידות בהזמנות'],['1','הזמנה עצורה בגלל חוב',1],['31','ביקורי נציגים השבוע']]);
+B('#reps',[['נציג 1',92,'92%'],['נציג 2',71,'71%','o'],['נציג 3',48,'48%','r']]);
+rows('#route',[['09:00 רשת לדוגמה ג׳','הזמנת סוכות בליקוט, לאשר מועד','בוצע'],['11:30 חנות לדוגמה ב׳','לקוח עם מוצר פגום, לאסוף','בוצע'],['14:00 חנות לדוגמה ג׳','להביא חומר הדרכה','בוצע']]);
+B('#fc',[['בריכות וספא',22,'22%'],['גרילים',35,'35%'],['סוכות',64,'64%'],['מחשבונים',80,'80%']]);
+const debt=[['רשת לדוגמה א׳',210,45,0,0],['רשת לדוגמה ב׳',60,40,55,0],['רשת לדוגמה ג׳',130,0,0,0],['חנות לדוגמה א׳',12,8,0,6],['חנות לדוגמה ב׳',9,0,0,0]];
+const age=[1,2,3,4].map(i=>sum(debt.map(d=>d[i]))),open=sum(age),old=age[2]+age[3];
+T('#aging',[...debt,['סה״כ',...age]].map(r=>r.map((v,i)=>i>2&&v?[String(v),i>3?'r':'o']:v||'0')));
+K('#ckpi',[[open,'אלף ₪ פתוחים'],[old,'אלף ₪ מעל 60 יום',1],['2','לקוחות להתקשר היום'],['40','אלף ₪ הובטחו השבוע']]);
+rows('#calls',[['רשת לדוגמה ב׳: 55 אלף, 60 יום','יש להם הזמנה חדשה שממתינה','תזכורת'],['חנות לדוגמה א׳: 6 אלף, מעל 90 יום','לא ענו פעמיים','תזכורת']]);
+rows('#promise',[['רשת לדוגמה א׳: 30 אלף','הבטיחו ליום חמישי'],['רשת לדוגמה ב׳: 10 אלף','הבטחה מלפני שבוע, עדיין לא שולם']]);
+T('#cont',[['מכולה 1','בריכות INTEX ומשאבות','פברואר',['בים','']],['מכולה 2','גרילים Char-Broil','מרץ',['בייצור','o']],['מכולה 3','ספא ומתנפחים','מאי',['מאחרת לעונה','r']],['מכולה 4','בדים וקונסטרוקציה לסוכות','יוני',['הוזמנה','']]]);
+B('#cover',[['גרילים',85,'מספיק'],['בריכות',60,'להזמין','o'],['ספא',30,'חסר','r'],['סוכות',95,'מספיק']]);
+rows('#dead',[['סוכות בגודל שלא זז','נשאר מהחג, להציע לרשתות לפני הקיץ'],['דגם גריל ישן','הדגם החדש בדרך, לפנות לפני שיגיע'],['אביזרי בריכה','נשארו מהקיץ, להצמיד למכירת בריכה']]);
+const M=['ינו','פבר','מרץ','אפר','מאי','יונ','יול','אוג','ספט','אוק','נוב','דצמ'];
+$('#cal').append(E('b'),...M.map(m=>E('small','',m)));
+[['בריכות וספא',[4,5,6,7],[2,3]],['גרילים',[3,4,5],[1,2]],['סוכות',[8,9],[6,7]],['חזרה ללימודים',[7,8],[5,6]]].forEach(([n,p,q])=>{$('#cal').append(E('b','',n),...M.map((m,i)=>E('span',p.includes(i)?'p':q.includes(i)?'q':'')))});
+T('#mk',[['INTEX',['פעיל',''],['עולה',''],['חלש','o'],'38'],['Char-Broil',['כבוי','r'],['יציב',''],['חלש','o'],'11'],['סוכות נחלים',['מחוץ לעונה','o'],['יציב',''],['כבוי','r'],'6'],['Kamado Joe',['כבוי','r'],['חלש','o'],['פעיל',''],'4']]);
+T('#emp',[['נציג 1','14 ביקורים',['0',''],'92% מהיעד'],['נציג 2','10 ביקורים',['0',''],'71% מהיעד'],['נציג 3','7 ביקורים',['4','r'],'48% מהיעד'],['טכנאי א׳','18 תיקונים',['1','o'],'3.6 ביום'],['טכנאי ב׳','9 תיקונים',['3','r'],'1.8 ביום'],['שירות לקוחות','61 פניות',['2','o'],'12 נסגרו בלי אדם'],['מחסן','43 משלוחים',['0',''],'כולם בזמן']]);
+rows('#late',[['נציג 3: 4 ביקורים שלא נעשו','שתי חנויות בצפון, שתיים בדרום','להעביר'],['טכנאי ב׳: 3 תיקונים מעל 7 ימים','מחכים לחלק','להזמין'],['שירות: 2 לקוחות בלי תשובה','ביקשו אדם','לשייך']]);
+B('#peak',M.map((m,i)=>[m,[20,25,45,70,85,95,90,100,80,55,25,20][i],'',[95,100].includes([20,25,45,70,85,95,90,100,80,55,25,20][i])?'r':'']));
+K('#okpi',[[orders.length,'הזמנות החודש'],[open,'אלף ₪ פתוחים'],[old,'אלף ₪ מעל 60 יום',1],['9','תיקונים פתוחים'],['4','תקועים מעל 7 ימים',1],['10','משימות באיחור',1]]);
+rows('#todo',[['רשת לדוגמה ב׳ הזמינה, ויש לה חוב מעל 60 יום','ההזמנה עצורה עד שמישהו מחליט','להחליט'],['מכולת הספא מגיעה אחרי תחילת העונה','הנציגים עוד מוכרים מהמלאי שלא יספיק','לעדכן נציגים'],['4 תיקונים תקועים מעל 7 ימים','2 מהם מחכים לחלק','להזמין חלקים'],['Char-Broil לקראת עונה, והמודעות כבויות','צריך להתחיל בפברואר','לתזמן'],['חנות דיווחה על חלק חסר','פעם שלישית באותו דגם','לבדוק מול היצרן']]);
+const bb={};orders.forEach(o=>bb[o[1]]=(bb[o[1]]||0)+o[2]);const mx=Math.max(...Object.values(bb));
+B('#obrand',Object.entries(bb).sort((a,b)=>b[1]-a[1]).map(([n,v])=>[n,100*v/mx,String(v)]));
+const am=Math.max(...age);B('#oage',[['שוטף',0],['30 יום',1],['60 יום',2,'o'],['90+',3,'r']].map(([n,i,c])=>[n,100*age[i]/am,String(age[i]),c]));
 [['cngservice.co.il',0,0,0,1],['intex.co.il','2','3','רשימת מילים',0],['charbroil.co.il',0,0,0,1],['sukah.co.il','1','3',1,0]].forEach(([n,...v])=>{const tr=E('tr');tr.append(E('td','',n));v.forEach(x=>tr.append(E('td',x&&x!=='רשימת מילים'?'yes':'no',typeof x==='string'?x:x?'נמצא':'לא מצאנו')));$('#sites').append(tr)});
 </script></body></html>
