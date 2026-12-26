@@ -159,4 +159,5 @@ const bb={};orders.forEach(o=>bb[o[1]]=(bb[o[1]]||0)+o[2]);const mx=Math.max(...
 B('#obrand',Object.entries(bb).sort((a,b)=>b[1]-a[1]).map(([n,v])=>[n,100*v/mx,String(v)]));
 const am=Math.max(...age);B('#oage',[['שוטף',0],['30 יום',1],['60 יום',2,'o'],['90+',3,'r']].map(([n,i,c])=>[n,100*age[i]/am,String(age[i]),c]));
 [['cngservice.co.il',0,0,0,1],['intex.co.il','2','3','רשימת מילים',0],['charbroil.co.il',0,0,0,1],['sukah.co.il','1','3',1,0]].forEach(([n,...v])=>{const tr=E('tr');tr.append(E('td','',n));v.forEach(x=>tr.append(E('td',x&&x!=='רשימת מילים'?'yes':'no',typeof x==='string'?x:x?'נמצא':'לא מצאנו')));$('#sites').append(tr)});
-</script></body></html>
+</script><div style="clear:both;background:#fff;color:#333;text-align:center;font:13px/1.5 system-ui,Arial,sans-serif;padding:8px 12px" dir="rtl"><a href="https://planb-business.com/" target="_blank" rel="noopener" style="color:#333;text-decoration:underline">נבנה על ידי Plan B</a></div>
+</body></html>
